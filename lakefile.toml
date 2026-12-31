@@ -1,0 +1,28 @@
+name = "Flows"
+version = "0.1.0"
+defaultTargets = ["Flows"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "ErgodicTheory"
+
+[[lean_lib]]
+name = "Flows"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "Billiard3D"
+git = "https://github.com/carlangelo-liverani/Billiard3D.git"
+rev = "34d582095a221c4e47e480fb4e2b857a282dc263"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"

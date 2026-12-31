@@ -1,0 +1,30 @@
+name: Lean library checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  boundaries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 docs/checks/verify.py
+  lean:
+    if: github.event_name == 'workflow_dispatch'
+    needs: boundaries
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y elan
+      - run: lake exe cache get
+      - run: lake build Flows
+      - run: lake env lean -t 0 -DwarningAsError=true Examples.lean
+      - run: lake env lean -t 0 -DwarningAsError=true Verification.lean

@@ -1,0 +1,21 @@
+name = "FlowsFramework"
+version = "0.1.0"
+defaultTargets = ["FlowsFramework"]
+
+[leanOptions]
+autoImplicit = false
+pp.unicode.fun = true
+
+[[lean_lib]]
+name = "FlowsFramework"
+srcDir = "../.."
+roots = ["Flows.Framework"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "FlowsErgodicTheory"
+path = "../ErgodicTheory"
